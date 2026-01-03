@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub - Interactive Web Page</title>
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --text: #222;
+            --card: #ffffff;
+            --btn: #24292e;
+        }
+
+        body.dark {
+            --bg: #0d1117;
+            --text: #e6edf3;
+            --card: #161b22;
+            --btn: #58a6ff;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        header {
+            background: var(--btn);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: var(--btn);
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GitHub</h1>
+    <p>Learn GitHub with an Interactive Web Page</p>
+</header>
+
+<nav>
+    <button onclick="showContent('about')">About</button>
+    <button onclick="showContent('features')">Features</button>
+    <button onclick="showContent('workflow')">Workflow</button>
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+</nav>
+
+<div class="container" id="content">
+    <h2>Welcome 👋</h2>
+    <p>Click the buttons above to learn about GitHub.</p>
+</div>
+
+<footer>
+    <p>Made using HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+    function showContent(type) {
+        const content = document.getElementById("content");
+
+        if (type === "about") {
+            content.innerHTML = `
+                <h2>What is GitHub?</h2>
+                <p>
+                    GitHub is a web-based platform used for version control and collaboration.
+                    It allows developers to store, manage, and share their code using Git.
+                </p>
+            `;
+        }
+
+        if (type === "features") {
+            content.innerHTML = `
+                <h2>Key Features</h2>
+                <ul>
+                    <li>Repositories</li>
+                    <li>Version Control</li>
+                    <li>Branching & Merging</li>
+                    <li>Collaboration</li>
+                    <li>Issues & Pull Requests</li>
+                </ul>
+            `;
+        }
+
+        if (type === "workflow") {
+            content.innerHTML = `
+                <h2>GitHub Workflow</h2>
+                <ol>
+                    <li>Create a repository</li>
+                    <li>Clone the repository</li>
+                    <li>Make changes</li>
+                    <li>Commit changes</li>
+                    <li>Push to GitHub</li>
+                </ol>
+            `;
+        }
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle("dark");
+    }
+</script>
+
+</body>
+</html>
